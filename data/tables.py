@@ -7,10 +7,10 @@ class DataBase():
         self.SPENT_TABLE_NAME = 'spents'
         self.MONEY_TABLE_NAME = 'money'
 
-        self.connect()
+        self.set_connection()
         self.create_tables()
 
-    def connect(self):
+    def set_connection(self):
         self.connection = sqlite3.connect(self.DB_PATH)
         self.cursor = self.connection.cursor()
 
