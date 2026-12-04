@@ -40,10 +40,21 @@ dark_style = f"""
     font-weight: bold;
 }}
 
+#leftMenu LeftPushButton[active="true"]:hover {{
+    background-color: {DARK_HOVER};   
+    font-weight: bold;
+}}
+
 #leftMenu LeftPushButton[active="false"] {{
     background-color: {DARK_MAIN_COLOR};   
     font-weight: normal;
 }}
+
+#leftMenu LeftPushButton[active="false"]:hover {{
+    background-color: {DARK_HOVER};   
+    font-weight: normal;
+}}
+
 
 #topBar {{
     background-color: {DARK_WIDGETS};
