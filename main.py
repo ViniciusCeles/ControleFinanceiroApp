@@ -1,16 +1,22 @@
 import sys
+from PySide6.QtGui import QCloseEvent
 from PySide6.QtWidgets import QMainWindow, QApplication
 from ui.ui_mainWindow.uiMainWindow import UiMainWindow
 from colors.styles import dark_style
 from qt_core import *
+from data.tables import DataBase
 
 
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
 
+        self.db = DataBase()
+
         self.ui = UiMainWindow()
         self.ui.configMainWindow(self)
+
+        #função expandir menu
         self.ui.expandMenuButton.clicked.connect(self.expandMenu)
 
     def expandMenu(self):
@@ -36,6 +42,10 @@ class MainWindow(QMainWindow):
         self.leftMenuAnimation.setEasingCurve(QEasingCurve.Type.InOutSine)
         self.leftMenuAnimation.start()
 
+    def closeEvent(self, event: QCloseEvent):
+        self.db.close_connection()
+        event.accept()
+        
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     window = MainWindow()
