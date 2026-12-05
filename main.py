@@ -5,6 +5,7 @@ from ui.ui_mainWindow.uiMainWindow import UiMainWindow
 from colors.styles import dark_style
 from qt_core import *
 from data.tables import DataBase
+from ui.ui_dialogs.spentDialog import SpentForm
 
 
 class MainWindow(QMainWindow):
@@ -18,6 +19,9 @@ class MainWindow(QMainWindow):
 
         #função expandir menu
         self.ui.expandMenuButton.clicked.connect(self.expandMenu)
+        
+        #função gastos
+        self.ui.addSpentButton.clicked.connect(self.spentDialog)
 
     def expandMenu(self):
         max_width = 270
@@ -42,7 +46,16 @@ class MainWindow(QMainWindow):
         self.leftMenuAnimation.setEasingCurve(QEasingCurve.Type.InOutSine)
         self.leftMenuAnimation.start()
 
+    def spentDialog(self):
+        print('gastos clicado')
+        self.spentForm = SpentForm(self)
+        self.spentForm.setWindowTitle('Gastos')
+        self.spentForm.exec()
+
     def closeEvent(self, event: QCloseEvent):
+        self.db.cursor.execute(f'DELETE FROM {self.db.SPENT_TABLE_NAME}')
+        self.db.cursor.execute(f'DELETE FROM sqlite_sequence WHERE name="{self.db.SPENT_TABLE_NAME}"')
+        self.db.connection.commit()
         self.db.close_connection()
         event.accept()
         

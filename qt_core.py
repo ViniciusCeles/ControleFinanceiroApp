@@ -6,7 +6,8 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QVBoxLayout,
     QStackedLayout,
-    QComboBox
+    QComboBox,
+    QDialog
     )
 
 from PySide6.QtCore import Qt, QPropertyAnimation, QEasingCurve, QSize, QRect
