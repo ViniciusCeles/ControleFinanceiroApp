@@ -55,7 +55,6 @@ dark_style = f"""
     font-weight: normal;
 }}
 
-
 #topBar {{
     background-color: {DARK_WIDGETS};
 }}
@@ -75,8 +74,7 @@ dark_style = f"""
     font-size: 18px;
     font-family: Agenor Neue;
     text-align: center;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
+    border: none
 }}
 
 #card QComboBox#valuesum QAbstractItemView {{
@@ -104,4 +102,67 @@ dark_style = f"""
     background-color: {DARK_WIDGETS};
     border-radius: 17px;
 }}
+
+SpentForm #spentFormTitle {{
+    font-family: Ebrima;
+    font-size: 20px;
+    font-weight: bold;
+    padding-left: 14px;
+    color: {DARK_TEXT_C0L0R};
+    background-color: {DARK_WIDGETS}
+}}
+
+SpentForm #buttonsSpendFrame {{
+    background-color: {DARK_BACKGROUND};
+}}
+
+SpentForm #spentFormTitle QLabel{{
+    font-family: Ebrima;
+    font-size: 20px;
+    font-weight: bold;
+    color: {DARK_TEXT_C0L0R};
+}}
+
+SpentForm QPushButton {{
+    background-color: {DARK_MAIN_COLOR};
+    color: {DARK_TEXT_C0L0R};
+    font-family: Source Sans 3;
+    font-size: 13px;
+    border: none;
+}}
+
+SpentForm QPushButton:hover {{
+    background-color: {DARK_HOVER};
+}}
+
+SpentForm QPushButton:pressed {{
+    background-color: {DARK_PRESSED};
+}}
+
+AddSpentForm #spentFormTitle {{
+    background-color: {DARK_WIDGETS};
+}}
+
+AddSpentForm QFrame#buttonsAddSpendFrame {{
+    background-color: {DARK_BACKGROUND};
+}}
+
+AddSpentForm #addSpentTitleBar {{
+    font-family: Ebrima;
+    font-size: 20px;
+    font-weight: bold;
+    padding-left: 14px;
+    color: {DARK_TEXT_C0L0R};
+    background-color: {DARK_WIDGETS}
+}}
+
+AddSpentForm QLabel {{
+    background-color: {DARK_MAIN_COLOR};
+    color: {DARK_TEXT_C0L0R};
+    font-family: Source Sans 3;
+    font-size: 13px;
+    padding-left: 14px;
+    border: none;
+}}
+
 """
