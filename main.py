@@ -6,7 +6,7 @@ from colors.styles import dark_style
 from qt_core import *
 from data.database import DataBase
 from ui.ui_dialogs.spentDialog import SpentForm
-from data.addSpent import Query
+from data.crudData import Query
 
 
 class MainWindow(QMainWindow):
