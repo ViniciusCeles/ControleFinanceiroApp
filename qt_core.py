@@ -17,6 +17,6 @@ from PySide6.QtWidgets import (
     QDialogButtonBox,
     )
 
-from PySide6.QtCore import Qt, QPropertyAnimation, QEasingCurve, QSize, QRect, QDate
+from PySide6.QtCore import Qt, QPropertyAnimation, QEasingCurve, QSize, QRect, QDate, QObject, Signal
 
-from PySide6.QtGui import QPixmap , QIcon , QPainter, QColor
+from PySide6.QtGui import QPixmap , QIcon , QPainter, QColor, QKeyEvent

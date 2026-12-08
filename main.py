@@ -4,15 +4,17 @@ from PySide6.QtWidgets import QMainWindow, QApplication
 from ui.ui_mainWindow.uiMainWindow import UiMainWindow
 from colors.styles import dark_style
 from qt_core import *
-from data.tables import DataBase
+from data.database import DataBase
 from ui.ui_dialogs.spentDialog import SpentForm
+from data.addSpent import Query
 
 
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
 
-        self.db = DataBase()
+        self.db = DataBase() #database
+        self.query = Query() #objeto de consulta do mainwindow
 
         self.ui = UiMainWindow()
         self.ui.configMainWindow(self)
@@ -47,7 +49,6 @@ class MainWindow(QMainWindow):
         self.leftMenuAnimation.start()
 
     def spentDialog(self):
-        print('gastos clicado')
         self.spentForm = SpentForm(self)
         self.spentForm.setWindowTitle('Gastos')
         self.spentForm.exec()

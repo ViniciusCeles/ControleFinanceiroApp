@@ -165,4 +165,17 @@ AddSpentForm QLabel {{
     border: none;
 }}
 
+AddSpentForm QPushButton {{
+    background-color: {DARK_MAIN_COLOR};
+    color: {DARK_TEXT_C0L0R};
+    border: none;
+}}
+
+AddSpentForm QPushButton:hover {{
+    background-color: {DARK_HOVER};
+
+AddSpentForm QPushButton:pressed {{
+    background-color: {DARK_PRESSED};
+}}
+}}
 """
