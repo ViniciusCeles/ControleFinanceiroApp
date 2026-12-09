@@ -181,7 +181,27 @@ class AddSpentForm(QDialog):
 
     #funcao enviar (sendButton)
     def sendSpent(self): 
-        self.accept()
+        data = self.getSpendData()
+        if data["name"] == "":
+            name_error = QMessageBox(self.parent()) #type: ignore
+            name_error.setWindowTitle('Erro no nome do gasto')
+            name_error.setIcon(QMessageBox.Icon.Warning)
+            name_error.setText('O nome do gasto não pode ser vazio')
+            name_error.setStandardButtons(QMessageBox.StandardButton.Ok)
+            error = name_error.exec()
+            if error -- QMessageBox.StandardButton.Ok:
+                name_error.close()
+        elif data["value"] <= 0:
+            value_error = QMessageBox(self.parent()) #type: ignore
+            value_error.setWindowTitle('Erro no valor do gasto')
+            value_error.setIcon(QMessageBox.Icon.Warning)
+            value_error.setText('O valor do gasto não pode ser menor ou igual a 0')
+            value_error.setStandardButtons(QMessageBox.StandardButton.Ok)
+            error = value_error.exec()
+            if error -- QMessageBox.StandardButton.Ok:
+                value_error.close()
+        else:
+            self.accept()
 
     #(armazena informações)
     def getSpendData(self):
