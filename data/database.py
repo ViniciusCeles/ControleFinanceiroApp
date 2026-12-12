@@ -17,11 +17,11 @@ class DataBase():
         self.cursor = self.connection.cursor()
 
     def create_tables(self):
-        self.create_spend_table()
+        self.create_spent_table()
         self.create_money_table()
         self.connection.commit()
 
-    def create_spend_table(self):
+    def create_spent_table(self):
         self.cursor.execute(
             f'CREATE TABLE IF NOT EXISTS {self.SPENT_TABLE_NAME}'
             '('
