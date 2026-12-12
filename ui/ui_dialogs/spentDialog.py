@@ -28,26 +28,23 @@ class SpentForm(QDialog):
 
         #ButtonsFrame e Layout
         self.buttonsFrame = QFrame()
-        self.buttonsFrame.setObjectName('buttonsSpendFrame')
+        self.buttonsFrame.setObjectName('buttonsSpentFrame')
         self.buttonsFrameLayout = QVBoxLayout(self.buttonsFrame)
 
         #Buttons
-        self.addSpendButton = QPushButton('Adicionar gasto')
-        self.addSpendButton.setFixedSize(142,30)
-        self.editSpendButton = QPushButton('Editar gasto')
-        self.editSpendButton.setFixedSize(142,30)
+        self.addSpentButton = QPushButton('Adicionar gasto')
+        self.addSpentButton.setFixedSize(142,30)
         self.exitButton = QPushButton('Cancelar')
         self.exitButton.setFixedSize(142,30)
-        self.buttonsFrameLayout.addWidget(self.addSpendButton, alignment=Qt.AlignmentFlag.AlignHCenter)
-        self.buttonsFrameLayout.addWidget(self.editSpendButton, alignment=Qt.AlignmentFlag.AlignHCenter)
+        self.buttonsFrameLayout.addWidget(self.addSpentButton, alignment=Qt.AlignmentFlag.AlignHCenter)
         self.buttonsFrameLayout.addWidget(self.exitButton, alignment=Qt.AlignmentFlag.AlignHCenter)
 
         #Add widgets
         self.mainLayout.addWidget(self.titleBarText)
         self.mainLayout.addWidget(self.buttonsFrame)
 
-        #Função addSpendButton
-        self.addSpendButton.clicked.connect(self.openAddSpend)
+        #Função addSpentButton
+        self.addSpentButton.clicked.connect(self.openAddSpent)
 
         #Função exitButton
         self.exitButton.clicked.connect(self.closeSpentForm)
@@ -55,12 +52,12 @@ class SpentForm(QDialog):
     def closeSpentForm(self):
         self.close()
 
-    def openAddSpend(self):
+    def openAddSpent(self):
         self.close()
-        add_spend_form = AddSpentForm(self.parent()) #add_spend_form é criado pelo parent (MainWindow) #type: ignore
+        add_spent_form = AddSpentForm(self.parent()) #add_spent_form é criado pelo parent (MainWindow) #type: ignore
         
-        if add_spend_form.exec() == QDialog.DialogCode.Accepted: #se addspendform status accepted (botão enviar)
-            data = add_spend_form.getSpendData()
+        if add_spent_form.exec() == QDialog.DialogCode.Accepted: #se addspentform status accepted (botão enviar)
+            data = add_spent_form.getSpentData()
             self.parent().query.addSpent(self.parent().db, data)  #type: ignore
 
 #Formulario adicionar gasto
@@ -85,7 +82,7 @@ class AddSpentForm(QDialog):
 
         #ButtonsFrame e Layout
         self.buttonsFrame = QFrame()
-        self.buttonsFrame.setObjectName('buttonsAddSpendFrame')
+        self.buttonsFrame.setObjectName('buttonsAddSpentFrame')
         self.buttonsFrameLayout = QHBoxLayout(self.buttonsFrame)
         self.buttonsFrameLayout.setContentsMargins(42,10,42,10)
         self.buttonsFrameLayout.setSpacing(42)
@@ -97,18 +94,18 @@ class AddSpentForm(QDialog):
         self.formButtonsLayout.setHorizontalSpacing(0)
 
         #Botões de input
-        self.spendName = QLabel('Nome: ')
-        self.spendNameInput = QLineEdit()
+        self.spentName = QLabel('Nome: ')
+        self.spentNameInput = QLineEdit()
 
-        self.spendValue = QLabel('Valor: ')
-        self.spendValueInput = QDoubleSpinBox()
-        self.spendValueInput.setPrefix('R$ ')
-        self.spendValueInput.setDecimals(2)
-        self.spendValueInput.setMaximum(99999999999.99)
+        self.spentValue = QLabel('Valor: ')
+        self.spentValueInput = QDoubleSpinBox()
+        self.spentValueInput.setPrefix('R$ ')
+        self.spentValueInput.setDecimals(2)
+        self.spentValueInput.setMaximum(99999999999.99)
 
-        self.spendCategory = QLabel('Categoria: ')
-        self.spendCategoryInput = QComboBox()
-        self.spendCategoryInput.addItems(
+        self.spentCategory = QLabel('Categoria: ')
+        self.spentCategoryInput = QComboBox()
+        self.spentCategoryInput.addItems(
             ['Casa', 
              'Entretenimento', 
              'Fatura', 
@@ -121,27 +118,27 @@ class AddSpentForm(QDialog):
         )
 
         today = datetime.today()
-        self.spendDate = QLabel('Data: ')
-        self.spendDateInput = QDateEdit()
-        self.spendDateInput.setMinimumDate(QDate(2000,1,1))
-        self.spendDateInput.setDate(QDate(today))
-        self.spendDateInput.setCalendarPopup(True)
-        self.spendDateInput.setDisplayFormat("dd/MM/yyyy")
+        self.spentDate = QLabel('Data: ')
+        self.spentDateInput = QDateEdit()
+        self.spentDateInput.setMinimumDate(QDate(2000,1,1))
+        self.spentDateInput.setDate(QDate(today))
+        self.spentDateInput.setCalendarPopup(True)
+        self.spentDateInput.setDisplayFormat("dd/MM/yyyy")
 
-        spendform = [
-            (self.spendName, self.spendNameInput),
-            (self.spendValue, self.spendValueInput),
-            (self.spendCategory, self.spendCategoryInput),
-            (self.spendDate, self.spendDateInput)
+        spentform = [
+            (self.spentName, self.spentNameInput),
+            (self.spentValue, self.spentValueInput),
+            (self.spentCategory, self.spentCategoryInput),
+            (self.spentDate, self.spentDateInput)
         ]
 
         #adicionando inputs ao layout de inputs
-        for row, (spendTitle, spendInput) in enumerate(spendform):
-            spendTitle.setFixedSize(86,30)
-            spendInput.setFixedSize(86,30)
-            spendTitle.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
-            self.formButtonsLayout.addWidget(spendTitle, row, 0)
-            self.formButtonsLayout.addWidget(spendInput, row, 1)
+        for row, (spentTitle, spentInput) in enumerate(spentform):
+            spentTitle.setFixedSize(86,30)
+            spentInput.setFixedSize(86,30)
+            spentTitle.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+            self.formButtonsLayout.addWidget(spentTitle, row, 0)
+            self.formButtonsLayout.addWidget(spentInput, row, 1)
         
         #adicionando layout deinputs ao mainlayout
         self.buttonsFrameLayout.addLayout(self.formButtonsLayout)
@@ -181,7 +178,7 @@ class AddSpentForm(QDialog):
 
     #funcao enviar (sendButton)
     def sendSpent(self): 
-        data = self.getSpendData()
+        data = self.getSpentData()
         if data["name"] == "":
             name_error = QMessageBox(self.parent()) #type: ignore
             name_error.setWindowTitle('Erro no nome do gasto')
@@ -204,12 +201,12 @@ class AddSpentForm(QDialog):
             self.accept()
 
     #(armazena informações)
-    def getSpendData(self):
+    def getSpentData(self):
         data = {
-        "name": self.spendNameInput.text().strip(),
-        "value": self.spendValueInput.value(),  
-        "category": self.spendCategoryInput.currentText(),
-        "date": self.spendDateInput.date().toString('yyyy-MM-dd'), #convertando para string (posso manipular isso depois)
+        "name": self.spentNameInput.text().strip(),
+        "value": self.spentValueInput.value(),  
+        "category": self.spentCategoryInput.currentText(),
+        "date": self.spentDateInput.date().toString('yyyy-MM-dd'), #convertando para string (posso manipular isso depois)
         }
 
         return data

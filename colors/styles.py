@@ -112,7 +112,7 @@ SpentForm #spentFormTitle {{
     background-color: {DARK_WIDGETS}
 }}
 
-SpentForm #buttonsSpendFrame {{
+SpentForm #buttonsSpentFrame {{
     background-color: {DARK_BACKGROUND};
 }}
 
@@ -143,7 +143,7 @@ AddSpentForm #spentFormTitle {{
     background-color: {DARK_WIDGETS};
 }}
 
-AddSpentForm QFrame#buttonsAddSpendFrame {{
+AddSpentForm QFrame#buttonsAddSpentFrame {{
     background-color: {DARK_BACKGROUND};
 }}
 
