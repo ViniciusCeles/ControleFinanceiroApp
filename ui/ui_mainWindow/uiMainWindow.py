@@ -27,11 +27,11 @@ class UiMainWindow():
 
         self.expandMenuButton = LeftPushButton('Ocultar Menu', icon_file='Extend_Menu.svg')
         self.addSpentButton = LeftPushButton('Gastos', icon_file='Spend.svg')
-        self.editMoneyButton = LeftPushButton('Ganhos', icon_file='Money.svg', icon_width=26)
+        self.addMoneyButton = LeftPushButton('Ganhos', icon_file='Money.svg', icon_width=26)
 
         self.leftMenuLayout.addWidget(self.expandMenuButton)
         self.leftMenuLayout.addWidget(self.addSpentButton)
-        self.leftMenuLayout.addWidget(self.editMoneyButton)
+        self.leftMenuLayout.addWidget(self.addMoneyButton)
         self.leftMenuLayout.addStretch()
 
         self.settingsButton = LeftPushButton('Configurações', icon_file='Settings.svg')
@@ -168,8 +168,6 @@ class UiMainWindow():
 
         self.setStyle()
         parent.setCentralWidget(self.centralWidget)
-
-
 
     def setStyle(self):
         self.centralWidget.setStyleSheet(dark_style)

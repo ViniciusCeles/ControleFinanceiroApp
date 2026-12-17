@@ -30,14 +30,17 @@ class SpentForm(QDialog):
         self.buttonsFrame = QFrame()
         self.buttonsFrame.setObjectName('buttonsSpentFrame')
         self.buttonsFrameLayout = QVBoxLayout(self.buttonsFrame)
+        self.buttonsFrameLayout.setSpacing(25)
 
         #Buttons
         self.addSpentButton = QPushButton('Adicionar gasto')
         self.addSpentButton.setFixedSize(142,30)
         self.exitButton = QPushButton('Cancelar')
         self.exitButton.setFixedSize(142,30)
+        self.buttonsFrameLayout.addStretch()
         self.buttonsFrameLayout.addWidget(self.addSpentButton, alignment=Qt.AlignmentFlag.AlignHCenter)
         self.buttonsFrameLayout.addWidget(self.exitButton, alignment=Qt.AlignmentFlag.AlignHCenter)
+        self.buttonsFrameLayout.addStretch()
 
         #Add widgets
         self.mainLayout.addWidget(self.titleBarText)

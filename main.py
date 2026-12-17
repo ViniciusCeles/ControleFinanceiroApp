@@ -6,6 +6,7 @@ from colors.styles import dark_style
 from qt_core import *
 from data.database import DataBase
 from ui.ui_dialogs.spentDialog import SpentForm
+from ui.ui_dialogs.moneyDialog import MoneyForm
 from data.crudData import Query
 
 
@@ -24,6 +25,9 @@ class MainWindow(QMainWindow):
         
         #função gastos
         self.ui.addSpentButton.clicked.connect(self.spentDialog)
+
+        #função money
+        self.ui.addMoneyButton.clicked.connect(self.moneyDialog)
 
     def expandMenu(self):
         max_width = 270
@@ -53,9 +57,16 @@ class MainWindow(QMainWindow):
         self.spentForm.setWindowTitle('Gastos')
         self.spentForm.exec()
 
+    def moneyDialog(self):
+        self.moneyForm = MoneyForm(self)
+        self.moneyForm.setWindowTitle('Entradas')
+        self.moneyForm.exec()
+
     def closeEvent(self, event: QCloseEvent):
         self.db.cursor.execute(f'DELETE FROM {self.db.SPENT_TABLE_NAME}')
         self.db.cursor.execute(f'DELETE FROM sqlite_sequence WHERE name="{self.db.SPENT_TABLE_NAME}"')
+        self.db.cursor.execute(f'DELETE FROM {self.db.MONEY_TABLE_NAME}')
+        self.db.cursor.execute(f'DELETE FROM sqlite_sequence WHERE name="{self.db.MONEY_TABLE_NAME}"')
         self.db.connection.commit()
         self.db.close_connection()
         event.accept()

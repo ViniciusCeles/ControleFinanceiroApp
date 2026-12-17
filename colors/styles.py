@@ -73,7 +73,6 @@ dark_style = f"""
     color: {DARK_TEXT_C0L0R};
     font-size: 18px;
     font-family: Agenor Neue;
-    text-align: center;
     border: none
 }}
 
@@ -139,10 +138,6 @@ SpentForm QPushButton:pressed {{
     background-color: {DARK_PRESSED};
 }}
 
-AddSpentForm #spentFormTitle {{
-    background-color: {DARK_WIDGETS};
-}}
-
 AddSpentForm QFrame#buttonsAddSpentFrame {{
     background-color: {DARK_BACKGROUND};
 }}
@@ -175,6 +170,78 @@ AddSpentForm QPushButton:hover {{
     background-color: {DARK_HOVER};
 
 AddSpentForm QPushButton:pressed {{
+    background-color: {DARK_PRESSED};
+}}
+}}
+
+MoneyForm #moneyFormTitle {{
+    font-family: Ebrima;
+    font-size: 20px;
+    font-weight: bold;
+    padding-left: 14px;
+    color: {DARK_TEXT_C0L0R};
+    background-color: {DARK_WIDGETS}
+}}
+
+MoneyForm #buttonsMoneyFrame {{
+    background-color: {DARK_BACKGROUND};
+}}
+
+MoneyForm #moneyFormTitle QLabel{{
+    font-family: Ebrima;
+    font-size: 20px;
+    font-weight: bold;
+    color: {DARK_TEXT_C0L0R};
+}}
+
+MoneyForm QPushButton {{
+    background-color: {DARK_MAIN_COLOR};
+    color: {DARK_TEXT_C0L0R};
+    font-family: Source Sans 3;
+    font-size: 13px;
+    border: none;
+}}
+
+MoneyForm QPushButton:hover {{
+    background-color: {DARK_HOVER};
+}}
+
+MoneyForm QPushButton:pressed {{
+    background-color: {DARK_PRESSED};
+}}
+
+AddMoneyForm QFrame#buttonsAddMoneyFrame {{
+    background-color: {DARK_BACKGROUND};
+}}
+
+AddMoneyForm #addMoneyTitleBar {{
+    font-family: Ebrima;
+    font-size: 20px;
+    font-weight: bold;
+    padding-left: 14px;
+    color: {DARK_TEXT_C0L0R};
+    background-color: {DARK_WIDGETS}
+}}
+
+AddMoneyForm QLabel {{
+    background-color: {DARK_MAIN_COLOR};
+    color: {DARK_TEXT_C0L0R};
+    font-family: Source Sans 3;
+    font-size: 13px;
+    padding-left: 7px;
+    border: none;
+}}
+
+AddMoneyForm QPushButton {{
+    background-color: {DARK_MAIN_COLOR};
+    color: {DARK_TEXT_C0L0R};
+    border: none;
+}}
+
+AddMoneyForm QPushButton:hover {{
+    background-color: {DARK_HOVER};
+
+AddMoneyForm QPushButton:pressed {{
     background-color: {DARK_PRESSED};
 }}
 }}

@@ -39,7 +39,7 @@ class DataBase():
             '('
             'id INTEGER PRIMARY KEY AUTOINCREMENT,'
             'mes TEXT NOT NULL,'
-            'ano TEXT NOT NULL,'
+            'ano INTEGER NOT NULL,'
             'entradas REAL NOT NULL,'
             'observacao TEXT,'
             'UNIQUE(mes,ano)'
