@@ -3,6 +3,7 @@ from ui.ui_buttons.leftMenuPushbutton import LeftPushButton
 from colors.styles import dark_style
 from pathlib import Path
 import calendar
+from ui.ui_charts_tables.tableFilteredSpents import FilteredTable
 
 class UiMainWindow():
     def configMainWindow(self, parent: QMainWindow):
@@ -94,6 +95,7 @@ class UiMainWindow():
                 value.setEditable(True) # torna o campo editavel (fiz isso par alinhar)
                 value.lineEdit().setAlignment(Qt.AlignmentFlag.AlignCenter)
                 value.lineEdit().setReadOnly(True) 
+                self.selected_month = value
             elif summary_value == 'ano':
                 years = [str(i) for i in range(2025,2036)]
                 value = QComboBox()
@@ -103,6 +105,7 @@ class UiMainWindow():
                 value.setEditable(True)
                 value.lineEdit().setAlignment(Qt.AlignmentFlag.AlignCenter)
                 value.lineEdit().setReadOnly(True)
+                self.selected_year = value
             else:
                 value = QLabel(summary_value)
                 value.setObjectName('valuesum')
@@ -150,11 +153,14 @@ class UiMainWindow():
         self.chartsColumnLayout.addWidget(self.chartFrame2)
 
         self.tableFrame = QFrame()
-        # self.tableFrame.setMinimumWidth(541)
         self.tableFrame.setObjectName('table')
+        
+        self.tableFrameLayout = QVBoxLayout(self.tableFrame)
+        self.table = FilteredTable()
+        self.tableFrameLayout.addWidget(self.table)
 
         self.tableColumnLayout = QVBoxLayout()
-        self.tableColumnLayout.setContentsMargins(0,0,0,0)
+        self.tableColumnLayout.setContentsMargins(11,11,11,11)
         self.tableColumnLayout.addWidget(self.tableFrame)
 
         self.graphsFrameLayout.addLayout(self.chartsColumnLayout)#,stretch=555)

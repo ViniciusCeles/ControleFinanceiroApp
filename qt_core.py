@@ -15,7 +15,10 @@ from PySide6.QtWidgets import (
     QSpinBox,
     QDateEdit,
     QDialogButtonBox,
-    QMessageBox
+    QMessageBox,
+    QTableWidget,
+    QTableWidgetItem,
+    QHeaderView,
     )
 
 from PySide6.QtCore import Qt, QPropertyAnimation, QEasingCurve, QSize, QRect, QDate, QObject, Signal

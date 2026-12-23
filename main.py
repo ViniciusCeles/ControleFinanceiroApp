@@ -29,6 +29,24 @@ class MainWindow(QMainWindow):
         #função money
         self.ui.addMoneyButton.clicked.connect(self.moneyDialog)
 
+        #função atualiza tabela
+        self.ui.selected_year.currentTextChanged.connect(self.updateSpent)
+        self.ui.selected_month.currentTextChanged.connect(self.updateSpent)
+
+    #executa filtro, define numero de linha tabela, adiciona valores
+    def updateSpent(self):
+        result = self.query.filterSpent(
+            self.db, 
+            self.ui.selected_month.currentText(), 
+            self.ui.selected_year.currentText()
+        )
+        self.ui.table.setRowCount(len(result))
+
+        for row_num, row in enumerate(result): # para cada numero_linha (tupla de valores) e tupla de valores
+            for column_num, value in enumerate(row): # para cada numero_valor e valor
+                cell_value = QTableWidgetItem(str(value)) # definindo valor como Item da tabela (valor de celula)
+                self.ui.table.setItem(row_num,column_num,cell_value) # adiciona valor na linha x e coluna y
+
     def expandMenu(self):
         max_width = 270
         min_width = 90
@@ -43,7 +61,7 @@ class MainWindow(QMainWindow):
             new_width = min_width
             self.ui.expandMenuButton.isActive = False
             self.ui.expandMenuButton.setProperty('active', self.ui.expandMenuButton.isActive)
-            self.ui.expandMenuButton.setStyleSheet(dark_style)
+            #self.ui.expandMenuButton.setStyleSheet(dark_style)
 
         self.leftMenuAnimation = QPropertyAnimation(self.ui.leftMenu, b"minimumWidth")
         self.leftMenuAnimation.setStartValue(self.ui.leftMenu.width())

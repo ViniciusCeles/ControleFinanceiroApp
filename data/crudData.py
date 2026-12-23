@@ -65,3 +65,17 @@ class Query():
         )
         db.cursor.executemany(sql, money_to_add)
         db.connection.commit()
+
+    def filterSpent(self, db, month:str, year:str):
+        months = list(calendar.month_name)
+        sql = f"""
+            SELECT nome, categoria, FORMAT('R$ %.2f', valor), STRFTIME("%d/%m/%Y", data)
+            FROM {db.SPENT_TABLE_NAME}
+            WHERE 
+                STRFTIME("%m", data) = ? 
+                AND STRFTIME("%Y", data) = ?
+            ORDER BY data ASC
+            """
+        
+        db.cursor.execute(sql, [f'{months.index(month):02d}', year])
+        return db.cursor.fetchall()
